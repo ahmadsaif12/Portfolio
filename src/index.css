@@ -7,8 +7,30 @@ body {
   font-family: "Outfit", sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0a0710 0%, #0f0a1a 50%, #080312 100%);
+  /* Aurora background: deep navy base + soft purple/blue/pink glows.
+     Fixed attachment keeps the glows in place while scrolling. */
+  background:
+    radial-gradient(900px 620px at 12% -5%, rgba(124, 58, 237, 0.2), transparent 62%),
+    radial-gradient(820px 560px at 88% 8%, rgba(37, 99, 235, 0.13), transparent 58%),
+    radial-gradient(760px 720px at 50% 112%, rgba(219, 39, 119, 0.09), transparent 62%),
+    linear-gradient(180deg, #0a0e1d 0%, #0d1024 45%, #080a17 100%);
   background-attachment: fixed;
+  background-color: #0a0e1d;
+}
+
+/* Subtle blueprint grid fading out towards the edges */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
 }
 
 body::before {
@@ -20,7 +42,7 @@ body::before {
   height: 100vh;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.035;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;

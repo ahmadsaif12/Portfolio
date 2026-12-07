@@ -1,0 +1,51 @@
+{
+  "ahmadsaif12/bloodBank": {
+    "title": "Blood Bank Management System",
+    "description": "A web-based platform to streamline blood donations, hospital requests, and inventory tracking. Built with React.js, Node.js, Express and MongoDB. Features JWT authentication, real-time inventory monitoring, and donor management.",
+    "image": "/projects/bloodbank.svg",
+    "featured": true,
+    "order": 1
+  },
+  "ahmadsaif12/LMS": {
+    "title": "Edemy LMS",
+    "description": "A full-stack Learning Management System with course management, video streaming, progress tracking, and payment integration. Built with React, Node.js, MongoDB, Cloudinary, and Stripe.",
+    "image": "/projects/lms.svg",
+    "demo": "https://lms-iota-hazel.vercel.app",
+    "featured": true,
+    "order": 2
+  },
+  "ahmadsaif12/website-intelligent-tool": {
+    "title": "Website Intelligence Tool",
+    "description": "A FastAPI-based website inspection tool that fetches live pages, extracts insights, and lets users upload PDFs to ask Gemini-powered questions. Features Docker support and a modern browser UI.",
+    "image": "/projects/website-intel.svg",
+    "featured": true,
+    "order": 3
+  },
+  "ahmadsaif12/greencart": {
+    "title": "Greencart",
+    "description": "An e-commerce platform with a React frontend and Node.js backend. Features product browsing, cart management, and a seamless shopping experience.",
+    "image": "/projects/greencart.svg",
+    "demo": "https://greencart-zeta-three.vercel.app",
+    "featured": true,
+    "order": 4
+  },
+  "ahmadsaif12/student_management_project": {
+    "title": "Student Management System",
+    "description": "A full-stack student management platform with features for managing student records, courses, and academic data. Built with React, Node.js, and MongoDB.",
+    "image": "/projects/student-mgmt.svg",
+    "language": "JavaScript",
+    "isPrivate": true,
+    "demo": "https://student-management-project-seven.vercel.app",
+    "featured": true,
+    "order": 5
+  },
+  "Arcodify/portal": {
+    "title": "Arcodify Portal",
+    "description": "Internal portal for Arcodify Agency — managing projects, clients, and team workflows. Built for the organization's operational needs.",
+    "image": "/projects/portal.png",
+    "language": "JavaScript",
+    "isPrivate": true,
+    "featured": true,
+    "order": 6
+  }
+}

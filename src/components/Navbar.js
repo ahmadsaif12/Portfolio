@@ -3,8 +3,17 @@ import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import { Link, useLocation } from "react-router-dom";
-import { FiGithub } from "react-icons/fi";
-import { VscHome, VscPerson, VscFolder, VscFile } from "react-icons/vsc";
+import { VscHome, VscPerson, VscFolder, VscFile, VscTools, VscMail } from "react-icons/vsc";
+import { SITE } from "../data/siteConfig";
+
+const LINKS = [
+  { path: "/", label: "Home", icon: <VscHome /> },
+  { path: "/about", label: "About", icon: <VscPerson /> },
+  { path: "/services", label: "Service", icon: <VscTools /> },
+  { path: "/project", label: "Projects", icon: <VscFolder /> },
+  { path: "/contact", label: "Contact", icon: <VscMail /> },
+  { path: "/resume", label: "Resume", icon: <VscFile /> },
+];
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
@@ -31,11 +40,15 @@ function NavBar() {
     <Navbar
       expanded={expand}
       fixed="top"
-      expand="md"
+      expand="lg"
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand as={Link} to="/" />
+        <Navbar.Brand as={Link} to="/" className="brand-name">
+          {SITE.firstName}
+          <span className="purple">{SITE.lastName}</span>
+          <span className="brand-dot">.</span>
+        </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
           onClick={() => updateExpanded(expand ? false : "expanded")}
@@ -46,62 +59,27 @@ function NavBar() {
         </Navbar.Toggle>
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="ms-auto">
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/"
-                className={isActive("/") ? "nav-link-active" : ""}
+            {LINKS.map((link) => (
+              <Nav.Item key={link.path}>
+                <Nav.Link
+                  as={Link}
+                  to={link.path}
+                  className={isActive(link.path) ? "nav-link-active" : ""}
+                  onClick={() => updateExpanded(false)}
+                >
+                  {link.icon}
+                  <span>{link.label}</span>
+                </Nav.Link>
+              </Nav.Item>
+            ))}
+            <Nav.Item className="d-flex align-items-center ms-lg-2 mt-2 mt-lg-0">
+              <Link
+                to="/contact"
+                className="btn btn-hire"
                 onClick={() => updateExpanded(false)}
               >
-                <VscHome />
-                <span>Home</span>
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                className={isActive("/about") ? "nav-link-active" : ""}
-                onClick={() => updateExpanded(false)}
-              >
-                <VscPerson />
-                <span>About</span>
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                className={isActive("/project") ? "nav-link-active" : ""}
-                onClick={() => updateExpanded(false)}
-              >
-                <VscFolder />
-                <span>Projects</span>
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/resume"
-                className={isActive("/resume") ? "nav-link-active" : ""}
-                onClick={() => updateExpanded(false)}
-              >
-                <VscFile />
-                <span>Resume</span>
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                href="https://github.com/ahmadsaif12"
-                target="_blank"
-                className="nav-github"
-              >
-                <FiGithub />
-              </Nav.Link>
+                Hire Me Now
+              </Link>
             </Nav.Item>
           </Nav>
         </Navbar.Collapse>

@@ -1,105 +1,135 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import Tilt from "react-parallax-tilt";
 import homeLogo from "../../Assets/home-main.svg";
-import Particle from "../Particle";
-import Home2 from "./Home2";
 import Type from "./Type";
+import { SITE } from "../../data/siteConfig";
+import projectsData from "../../data/projects.json";
 import {
   AiFillGithub,
   AiFillInstagram,
+  AiFillMail,
+  AiOutlineDownload,
 } from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
 
+/**
+ * Home page = ONLY the hero (clean landing screen).
+ * Everything else lives on its own page, reached from the navbar:
+ *   /about    About + skills + experience
+ *   /services Services
+ *   /project  Projects (cards only shown after clicking View Projects)
+ *   /contact  Contact
+ *   /resume   Resume
+ */
 function Home() {
+  const projects = projectsData.projects || [];
+  const totalStars = projects.reduce((sum, p) => sum + (p.stars || 0), 0);
+  const languageCount = new Set(projects.map((p) => p.language).filter(Boolean)).size;
+  const stats = [
+    { value: projects.length || "—", label: "Projects on GitHub" },
+    { value: totalStars, label: "GitHub Stars" },
+    { value: `${languageCount}+`, label: "Languages Used" },
+    { value: "Nepal", label: "Based, Working Worldwide" },
+  ];
+
   return (
-    <section>
-      <Container fluid className="home-section" id="home">
-        <Particle />
-        <div className="rain-container">
-          {Array.from({ length: 80 }, (_, i) => (
-            <div key={i} className="raindrop" style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              animationDuration: `${0.5 + Math.random() * 0.8}s`,
-              opacity: 0.2 + Math.random() * 0.4,
-            }} />
-          ))}
-        </div>
-        <Container className="home-content">
-          <Row>
-            <Col md={7} className="home-header">
-              <h1 style={{ paddingBottom: 15 }} className="heading">
-                Hi There!{" "}
-                <span className="wave" role="img" aria-labelledby="wave">
-                  👋🏻
-                </span>
-              </h1>
+    <section className="hero-section hero-home" id="home">
+      <Container className="hero-content">
+        <Row className="justify-content-center">
+          <Col lg={10} className="hero-text-col">
+            <p className="hero-eyebrow">👋🏻 Hello, I Am</p>
+            <h1 className="hero-name">
+              {SITE.firstName} <span className="main-name">{SITE.lastName}</span>
+            </h1>
+            <div className="hero-typewriter">
+              <Type />
+            </div>
+            <p className="hero-tagline">{SITE.headline}.</p>
 
-              <h1 className="heading-name">
-                I'M
-                <strong className="main-name"> SAIF AHMAD</strong>
-              </h1>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn btn-hire">
+                Hire Me Now
+              </Link>
+              <Link to="/project" className="btn btn-outline-purple">
+                View Projects <FiArrowRight />
+              </Link>
+              <a
+                className="btn btn-outline-purple"
+                href={SITE.cv}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <AiOutlineDownload /> Download CV
+              </a>
+            </div>
 
-              <div style={{ padding: 50, textAlign: "left" }}>
-                <Type />
-              </div>
-            </Col>
-
-            <Col md={5} style={{ paddingBottom: 20 }}>
-              <img
-                src={homeLogo}
-                alt="home pic"
-                className="img-fluid"
-                style={{ maxHeight: "450px" }}
-              />
-            </Col>
-          </Row>
-        </Container>
-      </Container>
-      <Home2 />
-
-      <Container>
-        <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
-          <Col md={12} className="home-about-social">
-            <h1>Find Me On</h1>
-            <p>
-              Feel free to <span className="purple">connect </span>with me
-            </p>
-            <ul className="home-about-social-links">
-              <li className="social-icons">
-                <a
-                  href="https://github.com/ahmadsaif12"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
+            <ul className="hero-social-links">
+              <li>
+                <a href={SITE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
                   <AiFillGithub />
                 </a>
               </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.linkedin.com/in/saif-ahmad-32b202241"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
+              <li>
+                <a href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
                   <FaLinkedinIn />
                 </a>
               </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.instagram.com/saifahmad976"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                >
+              <li>
+                <a href={SITE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
                   <AiFillInstagram />
                 </a>
               </li>
+              <li>
+                <a href={SITE.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                  <FaWhatsapp />
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE.email}`} aria-label="Email">
+                  <AiFillMail />
+                </a>
+              </li>
             </ul>
+
+            <span className="availability-pill hero-availability">
+              <span className="availability-dot" />
+              {SITE.availability}
+            </span>
           </Col>
         </Row>
+
+        <Row className="justify-content-center hero-illustration-row">
+          <Col md={7} lg={6}>
+            <Tilt tiltMaxAngleX={6} tiltMaxAngleY={6} scale={1.02}>
+              <img
+                src={homeLogo}
+                alt="Saif Ahmad — illustration"
+                className="img-fluid hero-illustration"
+              />
+            </Tilt>
+          </Col>
+        </Row>
+
+        <Row className="hero-stats">
+          {stats.map((s) => (
+            <Col xs={6} md={3} key={s.label}>
+              <div className="hero-stat glass">
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            </Col>
+          ))}
+        </Row>
       </Container>
+
+      <Link to="/about" className="hero-scroll-mouse" aria-label="Go to About page">
+        <span className="mouse">
+          <span className="mouse-wheel" />
+        </span>
+      </Link>
     </section>
   );
 }

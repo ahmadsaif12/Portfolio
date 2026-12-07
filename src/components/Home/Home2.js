@@ -1,51 +1,69 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import myImg from "../../Assets/avatar.svg";
+import { Link } from "react-router-dom";
 import Tilt from "react-parallax-tilt";
+import { AiOutlineDownload } from "react-icons/ai";
+import myImg from "../../Assets/avatar.svg";
+import SkillsBars from "../About/SkillsBars";
+import { SITE } from "../../data/siteConfig";
 
+/**
+ * "About Me" preview — three-column template layout:
+ * intro text + info + CV button | portrait | skill bars.
+ */
 function Home2() {
   return (
-    <Container fluid className="home-about-section" id="about">
+    <section className="home-about-section about-preview" id="about-preview">
       <Container>
-        <Row>
-          <Col md={8} className="home-about-description">
-            <h1 style={{ fontSize: "2.6em" }}>
-              LET ME <span className="purple"> INTRODUCE </span> MYSELF
-            </h1>
-            <p className="home-about-body">
-              I'm a <b className="purple">Backend Developer</b> with a passion
-              for building scalable REST APIs and robust systems.
-              <br />
-              <br />
-              I specialize in{" "}
-              <b className="purple">Python, Django, and Node.js</b>, and I also
-              work with <b className="purple">DevOps</b> tools like{" "}
-              <b className="purple">
-                Docker, Kubernetes, AWS, and CI/CD pipelines
-              </b>
-              .
-              <br />
-              <br />
-              Currently working at{" "}
-              <b className="purple">Arcodify Agency</b> — deepening my skills
-              in <b className="purple">Redis caching</b> and{" "}
-              <b className="purple">cloud deployment</b>.
-              <br />
-              <br />
-              I enjoy building backend systems with{" "}
-              <b className="purple">Node.js</b> and modern frameworks like{" "}
-              <b className="purple">Express</b> and{" "}
-              <b className="purple">Django REST Framework</b>.
-            </p>
+        <Row className="align-items-start">
+          <Col lg={4} className="about-preview-col">
+            <div className="section-head section-head-left">
+              <span className="section-eyebrow">About</span>
+              <h2>
+                About <span className="purple">Me</span>
+              </h2>
+              <span className="section-accent" aria-hidden="true" />
+            </div>
+            <p className="home-about-body">{SITE.about}</p>
+            <ul className="about-info-list">
+              {SITE.info.map((item) => (
+                <li key={item.label}>
+                  <strong>{item.label}:</strong>{" "}
+                  {item.href ? (
+                    <a href={item.href}>{item.value}</a>
+                  ) : (
+                    <span>{item.value}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="about-preview-actions">
+              <a
+                className="btn btn-primary"
+                href={SITE.cv}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <AiOutlineDownload /> &nbsp;Download CV
+              </a>
+              <Link to="/about" className="btn btn-outline-purple">
+                More About Me
+              </Link>
+            </div>
           </Col>
-          <Col md={4} className="myAvtar">
-            <Tilt>
-              <img src={myImg} className="img-fluid" alt="avatar" />
+
+          <Col lg={4} className="about-preview-col myAvtar">
+            <Tilt tiltMaxAngleX={8} tiltMaxAngleY={8} scale={1.03}>
+              <img src={myImg} className="img-fluid about-portrait" alt="Saif Ahmad" />
             </Tilt>
+          </Col>
+
+          <Col lg={4} className="about-preview-col">
+            <SkillsBars limit={5} />
           </Col>
         </Row>
       </Container>
-    </Container>
+    </section>
   );
 }
 export default Home2;

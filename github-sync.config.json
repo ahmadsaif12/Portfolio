@@ -1,0 +1,9 @@
+{
+  "username": "ahmadsaif12",
+  "orgs": ["Arcodify"],
+  "includePrivate": true,
+  "includeForks": false,
+  "includeArchived": true,
+  "excludeRepos": ["ahmadsaif12/Portfolio"],
+  "maxRepos": 200
+}

@@ -1,0 +1,66 @@
+name: Sync GitHub Projects & Contributions
+# Keeps projects.json (repos -> project cards) and contributions.json
+# (the "Days I Code" calendar) up to date automatically. With the
+# PORTFOLIO_GITHUB_TOKEN secret set, private repos and private
+# contributions (via GraphQL) are included too.
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily 06:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-projects.mjs"
+      - "scripts/sync-contributions.mjs"
+      - "src/data/project-overrides.json"
+      - "github-sync.config.json"
+      - ".github/workflows/sync-projects.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Warn when no private-repo token secret is configured
+        env:
+          PORTFOLIO_GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$PORTFOLIO_GITHUB_TOKEN" ]; then
+            echo "::warning::PORTFOLIO_GITHUB_TOKEN secret is not set — syncing PUBLIC repos only. Add it in Settings > Secrets and variables > Actions to also sync private repos."
+          else
+            echo "PORTFOLIO_GITHUB_TOKEN present — private repos will be included (per github-sync.config.json)."
+          fi
+
+      - name: Sync repositories into src/data/projects.json
+        env:
+          PORTFOLIO_GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+        run: node scripts/sync-projects.mjs
+
+      - name: Sync contributions into src/data/contributions.json
+        env:
+          PORTFOLIO_GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+        run: node scripts/sync-contributions.mjs
+
+      - name: Commit updated data (triggers CI/CD deploy)
+        run: |
+          if git diff --quiet -- src/data/projects.json src/data/contributions.json; then
+            echo "Synced data unchanged — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/projects.json src/data/contributions.json
+          git commit -m "chore(sync): auto-sync projects and contributions from GitHub"
+          git push

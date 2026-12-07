@@ -2,7 +2,7 @@
   "buildCommand": "CI=false npm run build",
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
+      "source": "/((?!assets/|projects/).*)",
       "destination": "/index.html"
     }
   ]

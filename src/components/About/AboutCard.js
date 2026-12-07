@@ -24,9 +24,26 @@ function AboutCard() {
             Currently contributing at{" "}
             <span className="purple">Arcodify Agency</span> — building and
             delivering multiple backend projects in production.
+            <br />
+            <br />
+            Reach me anytime at{" "}
+            <a className="purple" href="tel:+9779811763721">
+              +977 9811763721
+            </a>{" "}
+            or{" "}
+            <a className="purple" href="mailto:ahmads87237@gmail">
+              ahmads87237@gmail
+            </a>
+            .
           </p>
 
           <ul style={{ marginTop: "12px", marginBottom: "12px" }}>
+            <li className="about-activity">
+              <ImPointRight /> Building scalable backend systems
+            </li>
+            <li className="about-activity">
+              <ImPointRight /> Open source &amp; freelance projects
+            </li>
             <li className="about-activity">
               <ImPointRight /> Gaming
             </li>
